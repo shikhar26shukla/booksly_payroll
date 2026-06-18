@@ -1,0 +1,53 @@
+{
+  "id": "employee-onboarding",
+  "name": "Employee Onboarding",
+  "description": "New employee intake and emergency contacts.",
+  "clientId": "default-client",
+  "clientName": "Default Client",
+  "version": 2,
+  "status": "draft",
+  "updatedAt": "2026-06-12T11:00:00.000Z",
+  "sections": [
+    {
+      "id": "profile",
+      "title": "Employee Profile",
+      "fields": [
+        { "id": "fullName", "type": "text", "label": "Full Name", "required": true },
+        { "id": "email", "type": "email", "label": "Email", "required": true },
+        { "id": "startDate", "type": "date", "label": "Start Date", "required": true },
+        {
+          "id": "department",
+          "type": "select",
+          "label": "Department",
+          "required": true,
+          "options": [
+            { "label": "Operations", "value": "operations" },
+            { "label": "Finance", "value": "finance" },
+            { "label": "HR", "value": "hr" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contacts",
+      "title": "Emergency Contacts",
+      "fields": [
+        {
+          "id": "emergencyContacts",
+          "type": "repeater",
+          "label": "Contact",
+          "repeaterConfig": {
+            "min": 1,
+            "max": 3,
+            "itemLabel": "Contact",
+            "fields": [
+              { "id": "name", "type": "text", "label": "Name", "required": true },
+              { "id": "relationship", "type": "text", "label": "Relationship", "required": true },
+              { "id": "phone", "type": "text", "label": "Phone", "required": true }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "user-1",
+    "name": "Demo Employee",
+    "email": "employee@example.com",
+    "role": "employee",
+    "team": "Operations",
+    "active": true
+  },
+  {
+    "id": "user-2",
+    "name": "Demo Manager",
+    "email": "manager@example.com",
+    "role": "manager",
+    "team": "Operations",
+    "active": true
+  },
+  {
+    "id": "user-3",
+    "name": "Platform Admin",
+    "email": "admin@example.com",
+    "role": "admin",
+    "team": "HQ",
+    "active": true
+  }
+]

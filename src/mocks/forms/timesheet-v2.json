@@ -1,0 +1,136 @@
+{
+  "id": "employee-timesheet-v2",
+  "name": "Employee Timesheet",
+  "description": "Carl timesheet web form designed to stay close to the paper layout.",
+  "clientId": "solidus-services",
+  "clientName": "Solidus Services",
+  "version": 2,
+  "status": "active",
+  "updatedAt": "2026-06-17T10:00:00.000Z",
+  "sections": [
+    {
+      "id": "header",
+      "title": "Timesheet Header",
+      "fields": [
+        { "id": "weekEnding", "type": "date", "label": "Week Ending", "required": true },
+        {
+          "id": "employeeName",
+          "type": "text",
+          "label": "Name",
+          "required": true,
+          "hint": "BLOCK CAPITALS PLEASE"
+        },
+        { "id": "trade", "type": "text", "label": "Trade", "required": true },
+        { "id": "vehicleReg", "type": "text", "label": "Vehicle Reg", "required": true },
+        { "id": "mileage", "type": "number", "label": "Mileage" }
+      ]
+    },
+    {
+      "id": "weekly-grid",
+      "title": "Weekly Grid",
+      "fields": [
+        {
+          "id": "days",
+          "type": "repeater",
+          "label": "Week Days",
+          "required": true,
+          "repeaterConfig": {
+            "min": 7,
+            "max": 7,
+            "itemLabel": "Day",
+            "fields": [
+              { "id": "day", "type": "text", "label": "DATE", "readOnly": true, "required": true },
+              {
+                "id": "lines",
+                "type": "repeater",
+                "label": "Entries",
+                "repeaterConfig": {
+                  "min": 6,
+                  "max": 6,
+                  "itemLabel": "Line",
+                  "fields": [
+                    { "id": "clientLeft", "type": "text", "label": "Client" },
+                    {
+                      "id": "timeLeftHomeYardLeft",
+                      "type": "text",
+                      "label": "Time left home/ yard",
+                      "placeholder": "HH:mm"
+                    },
+                    {
+                      "id": "timeArrivedOnSiteLeft",
+                      "type": "text",
+                      "label": "Time arrived on site",
+                      "placeholder": "HH:mm"
+                    },
+                    {
+                      "id": "timeLeftSiteLeft",
+                      "type": "text",
+                      "label": "Time left site",
+                      "placeholder": "HH:mm"
+                    },
+                    {
+                      "id": "timeArrivedHomeLeft",
+                      "type": "text",
+                      "label": "Time arrived home",
+                      "placeholder": "HH:mm"
+                    },
+                    { "id": "clientRight", "type": "text", "label": "Client" },
+                    {
+                      "id": "timeLeftHomeYardRight",
+                      "type": "text",
+                      "label": "Time left home/ yard",
+                      "placeholder": "HH:mm"
+                    },
+                    {
+                      "id": "timeOnSiteRight",
+                      "type": "text",
+                      "label": "Time on site",
+                      "placeholder": "HH:mm"
+                    },
+                    {
+                      "id": "timeLeftSiteRight",
+                      "type": "text",
+                      "label": "Time left site",
+                      "placeholder": "HH:mm"
+                    },
+                    {
+                      "id": "timeArrivedHomeRight",
+                      "type": "text",
+                      "label": "Time arrived home",
+                      "placeholder": "HH:mm"
+                    }
+                  ]
+                }
+              },
+              { "id": "totalHoursTravelled", "type": "number", "label": "Total Hours Travelled" },
+              {
+                "id": "totalHoursWorked",
+                "type": "number",
+                "label": "Total Hours Worked (Excluding Breaks)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "footer",
+      "title": "Footer",
+      "fields": [
+        { "id": "expenses", "type": "textarea", "label": "Expenses (fuel or materials)" },
+        { "id": "employeeComments", "type": "textarea", "label": "Employee Comments" },
+        { "id": "standardRate", "type": "number", "label": "Standard Rate" },
+        { "id": "overtimeRate15", "type": "number", "label": "Overtime Rate @ 1.5" },
+        { "id": "overtimeRate20", "type": "number", "label": "Overtime Rate @ 2.0" },
+        { "id": "nightRate", "type": "number", "label": "Night Rate @ 1 + £2.50" },
+        { "id": "totalHours", "type": "number", "label": "Total Hours", "required": true },
+        {
+          "id": "officeUseOnlyTotals",
+          "type": "textarea",
+          "label": "For Office Use Only",
+          "readOnly": true
+        }
+      ]
+    }
+  ]
+}

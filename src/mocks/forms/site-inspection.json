@@ -1,0 +1,65 @@
+{
+  "id": "site-inspection",
+  "name": "Site Inspection Form",
+  "description": "Safety and compliance inspection checklist.",
+  "clientId": "default-client",
+  "clientName": "Default Client",
+  "version": 1,
+  "status": "active",
+  "updatedAt": "2026-06-16T08:00:00.000Z",
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Inspection Summary",
+      "fields": [
+        { "id": "siteName", "type": "text", "label": "Site Name", "required": true },
+        { "id": "inspectorName", "type": "text", "label": "Inspector Name", "required": true },
+        { "id": "inspectionDate", "type": "date", "label": "Inspection Date", "required": true },
+        {
+          "id": "weather",
+          "type": "select",
+          "label": "Weather",
+          "required": true,
+          "options": [
+            { "label": "Clear", "value": "clear" },
+            { "label": "Rainy", "value": "rainy" },
+            { "label": "High Wind", "value": "windy" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Safety Checklist",
+      "fields": [
+        {
+          "id": "ppeCompliant",
+          "type": "radio",
+          "label": "PPE compliant?",
+          "required": true,
+          "options": [
+            { "label": "Yes", "value": "yes" },
+            { "label": "No", "value": "no" }
+          ]
+        },
+        {
+          "id": "scaffoldSafe",
+          "type": "radio",
+          "label": "Scaffolding safe?",
+          "required": true,
+          "options": [
+            { "label": "Yes", "value": "yes" },
+            { "label": "No", "value": "no" }
+          ]
+        },
+        {
+          "id": "rainControls",
+          "type": "textarea",
+          "label": "Rain controls in place",
+          "conditions": [{ "field": "weather", "operator": "eq", "value": "rainy" }]
+        },
+        { "id": "photo", "type": "file", "label": "Attach photo evidence" }
+      ]
+    }
+  ]
+}

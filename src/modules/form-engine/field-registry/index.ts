@@ -1,0 +1,15 @@
+export const FIELD_REGISTRY = {
+  text: "TextField",
+  email: "EmailField",
+  number: "NumberField",
+  date: "DateField",
+  select: "SelectField",
+  "multi-select": "MultiSelectField",
+  checkbox: "CheckboxField",
+  radio: "RadioField",
+  textarea: "TextareaField",
+  file: "FileUploadField",
+  signature: "SignaturePlaceholder",
+  repeater: "RepeaterGroup",
+  "section-header": "SectionHeader",
+} as const;
