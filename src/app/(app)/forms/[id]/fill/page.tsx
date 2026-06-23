@@ -1,5 +1,6 @@
 "use client";
 
+import { currentMonthLocal } from "@/lib/date-utils";
 import { PageHeader } from "@/components/layout/page-header";
 import { DynamicFormRenderer } from "@/modules/form-engine/renderer/dynamic-form-renderer";
 import { FormService } from "@/services/form.service";
@@ -22,7 +23,10 @@ export default function FillFormPage() {
     <div className="space-y-4">
       <PageHeader description={form.description} title={`Fill: ${form.name}`} />
       <DynamicFormRenderer
+        clientName={form.clientName}
+        clientNumber={form.clientId}
         form={form}
+        periodMonth={currentMonthLocal()}
         onSubmit={async (values) => {
           const submission = await SubmissionService.create({
             formId: form.id,
@@ -32,6 +36,7 @@ export default function FillFormPage() {
             submittedBy: "Demo Employee",
             status: "submitted",
             data: values,
+            periodMonth: currentMonthLocal(),
           });
           toast.success("Submission saved.");
           router.push(`/submissions/${submission.id}`);

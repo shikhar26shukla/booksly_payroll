@@ -1,5 +1,6 @@
 "use client";
 
+import { AuthService } from "@/services/auth.service";
 import { APP_NAME, NAV_ITEMS } from "@/lib/constants";
 import { useAuthStore } from "@/stores/auth-store";
 import Link from "next/link";
@@ -30,7 +31,8 @@ export function AppSidebar() {
       </nav>
       <Button
         className="mt-6 w-full bg-slate-800 hover:bg-slate-900"
-        onClick={() => {
+        onClick={async () => {
+          await AuthService.logout();
           logout();
           router.push("/login");
         }}

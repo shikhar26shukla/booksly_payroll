@@ -4,13 +4,24 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { evaluateConditions } from "@/modules/form-engine/conditional-logic/evaluate";
+import { HoursOvertimeRenderer } from "@/modules/form-engine/renderer/hours-overtime-renderer";
+import { MonthlySalaryRenderer } from "@/modules/form-engine/renderer/monthly-salary-renderer";
+import { MonthlyAttendanceRenderer } from "@/modules/form-engine/renderer/monthly-attendance-renderer";
+import { ProjectHoursRenderer } from "@/modules/form-engine/renderer/project-hours-renderer";
 import {
   buildDefaultValues,
   buildFormSchema,
 } from "@/modules/form-engine/schema-mapper/schema-mapper";
+import { calculateStaffRow, type StaffRowInput } from "@/lib/monthly-salary-calc";
 import type { FormDefinition, FormField } from "@/types/domain";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useFieldArray, useForm } from "react-hook-form";
+import {
+  useFieldArray,
+  useForm,
+  type Control,
+  type FieldValues,
+  type UseFormRegister,
+} from "react-hook-form";
 
 function FieldRenderer({
   field,
@@ -392,28 +403,82 @@ export function DynamicFormRenderer({
   readOnly = false,
   onSubmit,
   initialValues,
+  periodMonth,
+  clientName,
+  clientNumber,
+  submitLabel = "Submit Form",
 }: {
   form: FormDefinition;
   readOnly?: boolean;
   onSubmit?: (values: Record<string, unknown>) => void;
   initialValues?: Record<string, unknown>;
+  periodMonth?: string;
+  clientName?: string;
+  clientNumber?: string;
+  submitLabel?: string;
 }) {
-  const schema = buildFormSchema(form);
+  const rendererType =
+    form.rendererType ?? (form.id === "employee-timesheet-v2" ? "timesheet-v2" : "generic");
+  const schema = buildFormSchema({ ...form, rendererType });
   const methods = useForm({
     resolver: zodResolver(schema),
-    defaultValues: initialValues ?? buildDefaultValues(form),
+    defaultValues: initialValues ?? buildDefaultValues({ ...form, rendererType }),
   });
-  const { handleSubmit, register, control, watch } = methods;
+  const { handleSubmit, register, control, watch, setValue } = methods;
+  const typedControl = control as Control<FieldValues>;
+  const typedRegister = register as UseFormRegister<FieldValues>;
   // eslint-disable-next-line react-hooks/incompatible-library -- RHF watch() is not React Compiler-compatible
   const formValues = watch();
-  const isTimesheetV2 = form.id === "employee-timesheet-v2";
 
-  return (
-    <form className="space-y-6" onSubmit={handleSubmit((values) => onSubmit?.(values))}>
-      {isTimesheetV2 ? (
-        <TimesheetV2Renderer control={control} readOnly={readOnly} register={register} />
-      ) : (
-        form.sections.map((section) => (
+  function renderBody() {
+    switch (rendererType) {
+      case "timesheet-v2":
+        return (
+          <TimesheetV2Renderer
+            control={typedControl}
+            readOnly={readOnly}
+            register={typedRegister}
+          />
+        );
+      case "monthly-attendance":
+        return (
+          <MonthlyAttendanceRenderer
+            control={typedControl}
+            periodMonth={periodMonth}
+            readOnly={readOnly}
+            register={typedRegister}
+          />
+        );
+      case "hours-overtime":
+        return (
+          <HoursOvertimeRenderer
+            control={typedControl}
+            readOnly={readOnly}
+            register={typedRegister}
+          />
+        );
+      case "project-hours":
+        return (
+          <ProjectHoursRenderer
+            control={typedControl}
+            readOnly={readOnly}
+            register={typedRegister}
+          />
+        );
+      case "monthly-salary":
+        return (
+          <MonthlySalaryRenderer
+            clientName={clientName ?? form.clientName}
+            clientNumber={clientNumber ?? form.clientId}
+            control={typedControl}
+            periodMonth={periodMonth}
+            readOnly={readOnly}
+            register={typedRegister}
+            setValue={setValue}
+          />
+        );
+      default:
+        return form.sections.map((section) => (
           <section className="rounded-lg border border-slate-200 bg-white p-5" key={section.id}>
             <h2 className="mb-1 text-lg font-semibold">{section.title}</h2>
             {section.description ? (
@@ -441,9 +506,25 @@ export function DynamicFormRenderer({
               )}
             </div>
           </section>
-        ))
-      )}
-      {!readOnly ? <Button type="submit">Submit Form</Button> : null}
+        ));
+    }
+  }
+
+  function handleFormSubmit(values: Record<string, unknown>) {
+    if (rendererType === "monthly-salary" && Array.isArray(values.staff)) {
+      onSubmit?.({
+        ...values,
+        staff: (values.staff as StaffRowInput[]).map(calculateStaffRow),
+      });
+      return;
+    }
+    onSubmit?.(values);
+  }
+
+  return (
+    <form className="space-y-6" onSubmit={handleSubmit(handleFormSubmit)}>
+      {renderBody()}
+      {!readOnly ? <Button type="submit">{submitLabel}</Button> : null}
     </form>
   );
 }

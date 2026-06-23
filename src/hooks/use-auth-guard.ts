@@ -6,14 +6,16 @@ import { useEffect } from "react";
 
 export function useAuthGuard() {
   const user = useAuthStore((state) => state.user);
+  const hydrated = useAuthStore((state) => state.hydrated);
   const pathname = usePathname();
   const router = useRouter();
 
   useEffect(() => {
+    if (!hydrated) return;
     if (!user && pathname !== "/login") {
       router.replace("/login");
     }
-  }, [pathname, router, user]);
+  }, [hydrated, pathname, router, user]);
 
-  return user;
+  return hydrated ? user : undefined;
 }

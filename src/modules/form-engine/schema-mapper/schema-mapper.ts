@@ -1,4 +1,4 @@
-import type { FormDefinition, FormField } from "@/types/domain";
+import type { FormDefinition, FormField, RendererType } from "@/types/domain";
 import { z } from "zod";
 
 function toZodForField(field: FormField): z.ZodTypeAny {
@@ -41,6 +41,9 @@ function mapField(field: FormField): z.ZodTypeAny {
 }
 
 export function buildFormSchema(form: FormDefinition) {
+  if (form.rendererType && form.rendererType !== "generic") {
+    return buildCustomRendererSchema(form.rendererType);
+  }
   const shape: Record<string, z.ZodTypeAny> = {};
   form.sections.forEach((section) => {
     section.fields.forEach((field) => {
@@ -50,7 +53,74 @@ export function buildFormSchema(form: FormDefinition) {
   return z.object(shape);
 }
 
+function buildCustomRendererSchema(rendererType: RendererType) {
+  switch (rendererType) {
+    case "timesheet-v2":
+      return z.record(z.string(), z.unknown());
+    case "monthly-attendance":
+      return z.object({
+        employees: z.array(z.record(z.string(), z.unknown())).optional(),
+        submittedByName: z.string().optional(),
+      });
+    case "hours-overtime":
+      return z.object({
+        entries: z.array(z.record(z.string(), z.unknown())).optional(),
+        submittedByName: z.string().optional(),
+      });
+    case "project-hours":
+      return z.object({
+        entries: z.array(z.record(z.string(), z.unknown())).optional(),
+        submittedByName: z.string().optional(),
+      });
+    case "monthly-salary":
+      return z.object({
+        payrollDate: z.string().optional(),
+        staff: z.array(z.record(z.string(), z.unknown())).optional(),
+        submittedByName: z.string().optional(),
+      });
+    default:
+      return z.record(z.string(), z.unknown());
+  }
+}
+
 export function buildDefaultValues(form: FormDefinition) {
+  if (form.rendererType === "monthly-attendance") {
+    return { employees: [{ name: "", days: {} }], submittedByName: "" };
+  }
+  if (form.rendererType === "hours-overtime") {
+    return {
+      entries: [{ employeeName: "", regularHours: "", overtimeHours: "" }],
+      submittedByName: "",
+    };
+  }
+  if (form.rendererType === "project-hours") {
+    return {
+      entries: [{ employeeName: "", project: "", hours: "", costCentre: "" }],
+      submittedByName: "",
+    };
+  }
+  if (form.rendererType === "monthly-salary") {
+    return {
+      payrollDate: "",
+      staff: [
+        {
+          staffName: "",
+          monthlySalary: "",
+          contractualHours: "",
+          payRate: "",
+          hoursWorked: "",
+          holidayHoursPay: "",
+          overtime: "",
+          totalHours: "",
+          totalPay: "",
+          additionalPay: "",
+          comments: "",
+        },
+      ],
+      submittedByName: "",
+    };
+  }
+
   const weekDays = ["Mon", "Tues", "Wed", "Thur", "Fri", "Sat", "Sun"];
 
   function buildFieldDefault(field: FormField): unknown {

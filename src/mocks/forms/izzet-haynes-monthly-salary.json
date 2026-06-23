@@ -1,0 +1,12 @@
+{
+  "id": "izzet-haynes-7077-monthly-salary",
+  "name": "Monthly Salary Timesheet",
+  "description": "Monthly staff payroll grid based on IZZET HAYNES DEVELOPMENTS LTD template.",
+  "clientId": "7077",
+  "clientName": "IZZET HAYNES DEVELOPMENTS LTD",
+  "version": 1,
+  "status": "active",
+  "rendererType": "monthly-salary",
+  "updatedAt": "2026-06-18T12:00:00.000Z",
+  "sections": []
+}

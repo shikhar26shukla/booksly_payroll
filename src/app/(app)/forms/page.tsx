@@ -5,6 +5,7 @@ import { DataTable } from "@/components/shared/data-table";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { formatFormClientLabel, formatFormDisplayName } from "@/lib/form-display";
 import { FormService } from "@/services/form.service";
 import type { FormDefinition } from "@/types/domain";
 import { useQuery } from "@tanstack/react-query";
@@ -21,8 +22,16 @@ export default function FormsPage() {
   );
 
   const columns: ColumnDef<FormDefinition>[] = [
-    { header: "Name", accessorKey: "name" },
-    { header: "Client", accessorKey: "clientName" },
+    {
+      header: "Name",
+      accessorKey: "name",
+      cell: ({ row }) => formatFormDisplayName(row.original),
+    },
+    {
+      header: "Client",
+      accessorKey: "clientName",
+      cell: ({ row }) => formatFormClientLabel(row.original),
+    },
     {
       header: "Status",
       accessorKey: "status",

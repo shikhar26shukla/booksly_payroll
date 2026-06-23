@@ -10,7 +10,7 @@ export default function DashboardPage() {
   const { data: forms = [] } = useQuery({ queryKey: ["forms"], queryFn: FormService.list });
   const { data: submissions = [] } = useQuery({
     queryKey: ["submissions"],
-    queryFn: SubmissionService.list,
+    queryFn: () => SubmissionService.list(),
   });
 
   const chartData = [
@@ -34,9 +34,9 @@ export default function DashboardPage() {
           <p className="text-2xl font-semibold">{submissions.length}</p>
         </div>
         <div className="rounded-lg border bg-white p-4">
-          <p className="text-sm text-slate-500">Pending Review</p>
+          <p className="text-sm text-slate-500">With Corrections</p>
           <p className="text-2xl font-semibold">
-            {submissions.filter((submission) => submission.status === "submitted").length}
+            {submissions.filter((submission) => submission.correctionCount > 0).length}
           </p>
         </div>
       </div>

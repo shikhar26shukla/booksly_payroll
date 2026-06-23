@@ -1,38 +1,46 @@
-# Form Management Platform
+# Accsol Timesheet Platform
 
-Frontend-only, metadata-driven form platform built with Next.js App Router, TypeScript, Tailwind, React Hook Form + Zod, Zustand, and TanStack Query/Table.
+Dynamic timesheet webform collection platform for Accsol. Clients submit timesheets via shareable links; Accsol views submissions, corrections, and exports to Excel.
 
 ## Setup
 
 ```bash
 npm install
 cp .env.example .env.local
+```
+
+Ensure MongoDB is running, then seed the database:
+
+```bash
+npm run seed
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+Set `NEXT_PUBLIC_USE_MOCK=true` only for limited local dev — **public form links require MongoDB** (`NEXT_PUBLIC_USE_MOCK=false`).
+
+Configure Mailpit/SMTP in `.env.local` and add notification emails under **Profile** to receive alerts when clients submit timesheets.
 
 ## Useful Commands
 
 ```bash
 npm run dev
 npm run build
+npm run seed
 npm run lint
-npm run lint:fix
-npm run format
-npm run format:check
 ```
 
-## Demo Credentials
+## Admin Credentials (after seed)
 
-- Email: `demo@example.com`
-- Password: any non-empty password
+- Email: `admin@accsol.com`
+- Password: `admin123`
 
-## Modules
+## Features
 
-- Authentication (mock)
-- Dashboard
-- Form management
-- Dynamic form renderer
-- Submission management
-- User management
+- Dynamic form templates (monthly attendance, hours/overtime, project hours, timesheet v2)
+- Public client links (`/f/{slug}`)
+- Correction notes
+- Submission filters and Excel export
+- MongoDB persistence via Next.js Route Handlers
+- Email notifications on client submission (configure recipients in Profile)
